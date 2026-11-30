@@ -1,0 +1,15 @@
+{
+ "files": {
+  "assets/login.css": "3f3db99592a1e0abc3524261b6480e0b75f2b72d4a993d4ab667931383dd3827",
+  "assets/splet99-logo.png": "b46437a75b1db80c39d949edd7159f895b38c85a784ff981b934bf0ffbcd73f7",
+  "includes/class-branding.php": "292485fb3ef620a5707510eb2ec0b2b26737988cf33f43b406221459d9182668",
+  "includes/class-columns.php": "3b96275e366fa3433516abe600b9179a3bb5cb605fbc19037ca2a0ff83ab1a07",
+  "includes/class-images.php": "07531b5c96e3d47614ca8fd2116cc1521d20254ce23f77679a46ce05ebcc249e",
+  "includes/class-plugin.php": "35fd4096b21099b78a2dfbb64347eab12db802df2b572c23efaea00ebc175802",
+  "includes/class-settings.php": "b4b38592812b10e9e1973871a0cf5743b53dfb5a388be4cd002282a23c7f2397",
+  "includes/class-updater.php": "ab6f59e9d956c49d9514b57f4bbded67a05a7786b07ccb8f3ea1487466118599",
+  "includes/integrity.php": "2678319f02827372cd8edf4a951d67cd120bc95fa6c940803e7bf1307ac07c69",
+  "splet99-pages.php": "5edf677c1c055f65e3d03d2bf2db211557922c8827723e9be4c777e1e20d8810"
+ },
+ "version": "0.9.7"
+}
