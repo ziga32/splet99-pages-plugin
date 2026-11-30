@@ -11,6 +11,9 @@ final class Plugin {
 	const PAGE   = 'splet99-pages-settings';
 	const OPTION = 'splet99_pages_settings';
 
+	// Present on every site that ran 0.9.6 or later; only a fresh activation creates it without the option existing.
+	const INSTALL_OPT = 'splet99_pages_install';
+
 	const DASHBOARD_KEEP = array();
 
 	// Admin bar items whose ID or title contains any of these words are hidden.
@@ -23,6 +26,7 @@ final class Plugin {
 	const MENU_SEPARATOR = '|';
 
 	public static function init() {
+		add_action( 'plugins_loaded', array( __CLASS__, 'mark_install' ) );
 		add_action( 'init', array( __CLASS__, 'hide_php_errors' ), 1 );
 		add_action( 'in_admin_header', array( __CLASS__, 'hide_admin_notices' ), PHP_INT_MAX );
 		add_action( 'admin_head', array( __CLASS__, 'hide_admin_notices_css' ) );
@@ -45,8 +49,29 @@ final class Plugin {
 				'exempt_users'   => array(),
 				'hidden_plugins' => array(),
 				'hidden_menu'    => array(),
+				Images::FIELD    => array(),
 			)
 		);
+	}
+
+	// Fresh installs get the new defaults; on a fresh install the settings option doesn't exist yet.
+	public static function activate() {
+		if ( false !== get_option( self::INSTALL_OPT ) ) {
+			return;
+		}
+
+		if ( false === get_option( self::OPTION ) ) {
+			add_option( Images::FRESH_OPT, 1 );
+		}
+
+		add_option( self::INSTALL_OPT, SPLET99_PAGES_VERSION );
+	}
+
+	// Updates don't fire the activation hook, so a site updated from an older version is marked here, without new defaults.
+	public static function mark_install() {
+		if ( false === get_option( self::INSTALL_OPT ) ) {
+			add_option( self::INSTALL_OPT, SPLET99_PAGES_VERSION );
+		}
 	}
 
 	// Tracked per tab: 0.6.0 stored every key on any save, so key presence alone can't be trusted.

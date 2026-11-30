@@ -11,12 +11,14 @@ final class Settings {
 		'notifications' => 'Hide notifications',
 		'plugins'       => 'Hide plugins',
 		'menu'          => 'Hide menu items',
+		'images'        => 'Image sizes',
 	);
 
 	const TAB_FIELDS = array(
 		'notifications' => 'exempt_users',
 		'plugins'       => 'hidden_plugins',
 		'menu'          => 'hidden_menu',
+		'images'        => Images::FIELD,
 	);
 
 	public static function init() {
@@ -73,6 +75,10 @@ final class Settings {
 			$stored   = get_option( Plugin::OPTION, array() );
 			$stored   = is_array( $stored ) ? $stored : array();
 
+			if ( Images::FIELD === $field ) {
+				$values = Images::posted_off();
+			}
+
 			if ( 'exempt_users' === $field ) {
 				$stored[ $field ] = array_values( array_filter( array_map( 'absint', $values ) ) );
 			} else {
@@ -113,7 +119,9 @@ final class Settings {
 				<?php wp_nonce_field( Plugin::OPTION ); ?>
 
 				<?php
-				if ( 'plugins' === $tab ) {
+				if ( 'images' === $tab ) {
+					Images::render();
+				} elseif ( 'plugins' === $tab ) {
 					self::render_plugins( $settings );
 				} elseif ( 'menu' === $tab ) {
 					self::render_menu( $settings );
