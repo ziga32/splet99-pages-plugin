@@ -7,9 +7,9 @@
   "includes/class-images.php": "07531b5c96e3d47614ca8fd2116cc1521d20254ce23f77679a46ce05ebcc249e",
   "includes/class-plugin.php": "35fd4096b21099b78a2dfbb64347eab12db802df2b572c23efaea00ebc175802",
   "includes/class-settings.php": "b4b38592812b10e9e1973871a0cf5743b53dfb5a388be4cd002282a23c7f2397",
-  "includes/class-updater.php": "ab6f59e9d956c49d9514b57f4bbded67a05a7786b07ccb8f3ea1487466118599",
+  "includes/class-updater.php": "448caafebf40969e6d00b21fe59a2be6671d13794264b338691b1e57f0038ede",
   "includes/integrity.php": "2678319f02827372cd8edf4a951d67cd120bc95fa6c940803e7bf1307ac07c69",
-  "splet99-pages.php": "5edf677c1c055f65e3d03d2bf2db211557922c8827723e9be4c777e1e20d8810"
+  "splet99-pages.php": "7befa227e659505a00acf6b824cbbbdf3cb2b0436c33b98a089e963f5cfddf57"
  },
- "version": "0.9.7"
+ "version": "0.9.8"
 }
